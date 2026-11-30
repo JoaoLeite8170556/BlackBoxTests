@@ -21,12 +21,7 @@
       padding: 48px 20px 80px;
     }
     .wrap { max-width: 720px; margin: 0 auto; }
-    h1 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      margin-bottom: 8px;
-    }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 400; margin-bottom: 8px; }
     .sub {
       font-family: system-ui, sans-serif;
       color: rgba(255,248,245,0.65);
@@ -41,11 +36,7 @@
       padding: 28px 24px;
       margin-bottom: 28px;
     }
-    .card h2 {
-      font-size: 1.15rem;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
+    .card h2 { font-size: 1.15rem; font-weight: 400; margin-bottom: 10px; }
     .card p {
       font-family: system-ui, sans-serif;
       font-size: 0.9rem;
@@ -63,24 +54,9 @@
       color: var(--beige);
       padding: 14px 28px;
       border-radius: 999px;
-      transition: background 0.15s;
     }
     .btn:hover { background: var(--purple); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--deep);
-      border: 1.5px solid rgba(64,61,76,0.35);
-      margin-left: 8px;
-    }
-    .btn-secondary:hover {
-      background: rgba(64,61,76,0.06);
-    }
-    .preview {
-      width: 100%;
-      border-radius: 12px;
-      margin-top: 20px;
-      display: block;
-    }
+    .preview { width: 100%; border-radius: 12px; margin-top: 20px; display: block; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -95,24 +71,12 @@
       color: var(--deep);
       font-family: system-ui, sans-serif;
       font-size: 0.75rem;
-      transition: transform 0.12s;
     }
-    .item:hover { transform: translateY(-2px); }
     .item img {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      margin: 0 auto 8px;
-      background: var(--beige);
+      width: 88px; height: 88px; border-radius: 50%;
+      object-fit: cover; display: block; margin: 0 auto 8px; background: var(--beige);
     }
-    .section-title {
-      font-size: 1.1rem;
-      font-weight: 400;
-      margin: 8px 0 16px;
-      color: var(--beige);
-    }
+    .section-title { font-size: 1.1rem; font-weight: 400; margin: 8px 0 16px; }
     .note {
       font-family: system-ui, sans-serif;
       font-size: 0.85rem;
@@ -129,14 +93,14 @@
 
     <div class="card">
       <h2>Download completo (ZIP)</h2>
-      <p>Todas as 32 miniaturas em PNG 1080×1080 + preview. Um clique, descarrega tudo.</p>
-      <a class="btn" href="files/andorbioleta-instagram-highlights.zip" download="andorbioleta-instagram-highlights.zip">
-        Descarregar ZIP (todas as capas)
+      <p>Todas as 32 miniaturas em PNG 1080×1080. Um clique, descarrega tudo.</p>
+      <a class="btn" href="https://raw.githubusercontent.com/JoaoLeite8170556/BlackBoxTests/cursor/instagram-highlight-covers-8327/highlight-covers/downloads/andorbioleta-instagram-highlights.zip" download>
+        Descarregar ZIP
       </a>
-      <img class="preview" src="files/00-preview-sheet.png" alt="Preview de todas as capas" />
+      <img class="preview" src="web-thumbs/00-preview-sheet.jpg" alt="Preview de todas as capas" />
     </div>
 
-    <h2 class="section-title">Ou descarrega uma a uma</h2>
+    <h2 class="section-title">PNG individuais (GitHub)</h2>
     <div class="grid" id="grid"></div>
 
     <p class="note">
@@ -144,49 +108,49 @@
       Ordem recomendada: Começa Aqui → Dicas → Natal → Portugal → Beauty → Lifestyle → Reviews → destinos.
     </p>
   </div>
-
   <script>
+    const RAW = "https://raw.githubusercontent.com/JoaoLeite8170556/BlackBoxTests/cursor/instagram-highlight-covers-8327/highlight-covers/files/";
     const files = [
-      ["01-comeca-aqui.png", "Começa Aqui"],
-      ["02-dicas.png", "Dicas"],
-      ["03-beauty.png", "Beauty"],
-      ["04-lifestyle.png", "Lifestyle"],
-      ["05-reviews.png", "Reviews"],
-      ["06-portugal.png", "Portugal"],
-      ["07-algarve.png", "Algarve"],
-      ["08-madeira.png", "Madeira"],
-      ["09-tokyo.png", "Tokyo"],
-      ["10-kyoto.png", "Kyoto"],
-      ["11-osaka.png", "Osaka"],
-      ["12-sal.png", "Sal"],
-      ["13-london.png", "London"],
-      ["14-paris.png", "Paris"],
-      ["15-barcelona.png", "Barcelona"],
-      ["16-madrid.png", "Madrid"],
-      ["17-madrid-ii.png", "Madrid II"],
-      ["18-seville.png", "Seville"],
-      ["19-alicante.png", "Alicante"],
-      ["20-galiza.png", "Galiza"],
-      ["21-salamanca.png", "Salamanca"],
-      ["22-viena.png", "Viena"],
-      ["23-zurich.png", "Zürich"],
-      ["24-basel.png", "Basel"],
-      ["25-luxembourg.png", "Luxembourg"],
-      ["26-colmar.png", "Colmar"],
-      ["27-puglia.png", "Puglia"],
-      ["28-gran-canaria.png", "Gran Canaria"],
-      ["29-mallorca.png", "Mallorca"],
-      ["30-marrocos.png", "Marrocos"],
-      ["31-natal.png", "Natal"],
-      ["32-usj.png", "USJ"],
+      ["01-comeca-aqui.png", "Começa Aqui", "01-comeca-aqui.jpg"],
+      ["02-dicas.png", "Dicas", "02-dicas.jpg"],
+      ["03-beauty.png", "Beauty", "03-beauty.jpg"],
+      ["04-lifestyle.png", "Lifestyle", "04-lifestyle.jpg"],
+      ["05-reviews.png", "Reviews", "05-reviews.jpg"],
+      ["06-portugal.png", "Portugal", "06-portugal.jpg"],
+      ["07-algarve.png", "Algarve", "07-algarve.jpg"],
+      ["08-madeira.png", "Madeira", "08-madeira.jpg"],
+      ["09-tokyo.png", "Tokyo", "09-tokyo.jpg"],
+      ["10-kyoto.png", "Kyoto", "10-kyoto.jpg"],
+      ["11-osaka.png", "Osaka", "11-osaka.jpg"],
+      ["12-sal.png", "Sal", "12-sal.jpg"],
+      ["13-london.png", "London", "13-london.jpg"],
+      ["14-paris.png", "Paris", "14-paris.jpg"],
+      ["15-barcelona.png", "Barcelona", "15-barcelona.jpg"],
+      ["16-madrid.png", "Madrid", "16-madrid.jpg"],
+      ["17-madrid-ii.png", "Madrid II", "17-madrid-ii.jpg"],
+      ["18-seville.png", "Seville", "18-seville.jpg"],
+      ["19-alicante.png", "Alicante", "19-alicante.jpg"],
+      ["20-galiza.png", "Galiza", "20-galiza.jpg"],
+      ["21-salamanca.png", "Salamanca", "21-salamanca.jpg"],
+      ["22-viena.png", "Viena", "22-viena.jpg"],
+      ["23-zurich.png", "Zürich", "23-zurich.jpg"],
+      ["24-basel.png", "Basel", "24-basel.jpg"],
+      ["25-luxembourg.png", "Luxembourg", "25-luxembourg.jpg"],
+      ["26-colmar.png", "Colmar", "26-colmar.jpg"],
+      ["27-puglia.png", "Puglia", "27-puglia.jpg"],
+      ["28-gran-canaria.png", "Gran Canaria", "28-gran-canaria.jpg"],
+      ["29-mallorca.png", "Mallorca", "29-mallorca.jpg"],
+      ["30-marrocos.png", "Marrocos", "30-marrocos.jpg"],
+      ["31-natal.png", "Natal", "31-natal.jpg"],
+      ["32-usj.png", "USJ", "32-usj.jpg"],
     ];
     const grid = document.getElementById("grid");
-    for (const [file, label] of files) {
+    for (const [file, label, thumb] of files) {
       const a = document.createElement("a");
       a.className = "item";
-      a.href = "files/" + file;
+      a.href = RAW + file;
       a.download = file;
-      a.innerHTML = `<img src="files/${file}" alt="${label}" /><span>${label}</span>`;
+      a.innerHTML = `<img src="web-thumbs/${thumb}" alt="${label}" /><span>${label}</span>`;
       grid.appendChild(a);
     }
   </script>
