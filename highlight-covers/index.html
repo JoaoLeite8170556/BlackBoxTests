@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Andor Bioleta — Capas de Destaques Instagram</title>
+  <style>
+    :root {
+      --deep: #403D4C;
+      --purple: #7A7396;
+      --beige: #FFF8F5;
+      --rose: #FBEEE8;
+      --violet: #9B7CC8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--deep);
+      color: var(--beige);
+      min-height: 100vh;
+      padding: 48px 20px 80px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    .sub {
+      font-family: system-ui, sans-serif;
+      color: rgba(255,248,245,0.65);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+      line-height: 1.5;
+    }
+    .card {
+      background: var(--rose);
+      color: var(--deep);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 28px;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      color: rgba(64,61,76,0.7);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+    .btn {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--deep);
+      color: var(--beige);
+      padding: 14px 28px;
+      border-radius: 999px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--purple); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--deep);
+      border: 1.5px solid rgba(64,61,76,0.35);
+      margin-left: 8px;
+    }
+    .btn-secondary:hover {
+      background: rgba(64,61,76,0.06);
+    }
+    .preview {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 20px;
+      display: block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .item {
+      background: var(--rose);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--deep);
+      font-family: system-ui, sans-serif;
+      font-size: 0.75rem;
+      transition: transform 0.12s;
+    }
+    .item:hover { transform: translateY(-2px); }
+    .item img {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 8px;
+      background: var(--beige);
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin: 8px 0 16px;
+      color: var(--beige);
+    }
+    .note {
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: rgba(255,248,245,0.5);
+      margin-top: 32px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Andor Bioleta</h1>
+    <p class="sub">32 capas de destaques Instagram · flat icon · paleta andorbioleta.com</p>
+
+    <div class="card">
+      <h2>Download completo (ZIP)</h2>
+      <p>Todas as 32 miniaturas em PNG 1080×1080 + preview. Um clique, descarrega tudo.</p>
+      <a class="btn" href="files/andorbioleta-instagram-highlights.zip" download="andorbioleta-instagram-highlights.zip">
+        Descarregar ZIP (795 KB)
+      </a>
+      <img class="preview" src="files/00-preview-sheet.png" alt="Preview de todas as capas" />
+    </div>
+
+    <h2 class="section-title">Ou descarrega uma a uma</h2>
+    <div class="grid" id="grid"></div>
+
+    <p class="note">
+      Como aplicar: Instagram → Destaque → Editar → Editar capa → Galeria → escolhe o PNG → centra o ícone.<br />
+      Ordem recomendada: Começa Aqui → Dicas → Natal → Portugal → Beauty → Lifestyle → Reviews → destinos.
+    </p>
+  </div>
+
+  <script>
+    const files = [
+      ["01-comeca-aqui.png", "Começa Aqui"],
+      ["02-dicas.png", "Dicas"],
+      ["03-beauty.png", "Beauty"],
+      ["04-lifestyle.png", "Lifestyle"],
+      ["05-reviews.png", "Reviews"],
+      ["06-portugal.png", "Portugal"],
+      ["07-algarve.png", "Algarve"],
+      ["08-madeira.png", "Madeira"],
+      ["09-tokyo.png", "Tokyo"],
+      ["10-kyoto.png", "Kyoto"],
+      ["11-osaka.png", "Osaka"],
+      ["12-sal.png", "Sal"],
+      ["13-london.png", "London"],
+      ["14-paris.png", "Paris"],
+      ["15-barcelona.png", "Barcelona"],
+      ["16-madrid.png", "Madrid"],
+      ["17-madrid-ii.png", "Madrid II"],
+      ["18-seville.png", "Seville"],
+      ["19-alicante.png", "Alicante"],
+      ["20-galiza.png", "Galiza"],
+      ["21-salamanca.png", "Salamanca"],
+      ["22-viena.png", "Viena"],
+      ["23-zurich.png", "Zürich"],
+      ["24-basel.png", "Basel"],
+      ["25-luxembourg.png", "Luxembourg"],
+      ["26-colmar.png", "Colmar"],
+      ["27-puglia.png", "Puglia"],
+      ["28-gran-canaria.png", "Gran Canaria"],
+      ["29-mallorca.png", "Mallorca"],
+      ["30-marrocos.png", "Marrocos"],
+      ["31-natal.png", "Natal"],
+      ["32-usj.png", "USJ"],
+    ];
+    const grid = document.getElementById("grid");
+    for (const [file, label] of files) {
+      const a = document.createElement("a");
+      a.className = "item";
+      a.href = "files/" + file;
+      a.download = file;
+      a.innerHTML = `<img src="files/${file}" alt="${label}" /><span>${label}</span>`;
+      grid.appendChild(a);
+    }
+  </script>
+</body>
+</html>
